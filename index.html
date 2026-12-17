@@ -202,7 +202,7 @@
         <circle cx="300" cy="175" r="78" fill="#ffffff" opacity="0.65"/>
         <text x="300" y="198" font-size="68" text-anchor="middle">${safeEmoji}</text>
         <text x="300" y="315" font-family="sans-serif" font-size="22" font-weight="700" fill="#1e293b" text-anchor="middle">${safeTitle}</text>
-        <text x="300" y="348" font-family="sans-serif" font-size="14" fill="#475569" text-anchor="middle">Dokumentasi Kegiatan TKIT Nusantara</text>
+        <text x="300" y="348" font-family="sans-serif" font-size="14" fill="#475569" text-anchor="middle">Dokumentasi Kegiatan TKIT Al-Khoeriyah</text>
       </svg>`;
       return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
     };
@@ -214,7 +214,7 @@
         <path d="M100 38 L145 72 L130 140 L70 140 L55 72 Z" fill="#ecfdf5" opacity="0.95"/>
         <circle cx="100" cy="88" r="18" fill="#059669"/>
         <path d="M76 130 C76 112, 124 112, 124 130" stroke="#059669" stroke-width="8" fill="none" stroke-linecap="round"/>
-        <text x="100" y="172" font-family="sans-serif" font-size="15" font-weight="800" fill="#ffffff" text-anchor="middle">TKIT NUSANTARA</text>
+        <text x="100" y="172" font-family="sans-serif" font-size="15" font-weight="800" fill="#ffffff" text-anchor="middle">TKIT AL-KHOERIYAH</text>
       </svg>`
     )}`;
 
@@ -577,8 +577,8 @@
     // DATA AWAL
     // =========================================================================
     const INITIAL_SCHOOL = {
-      foundationName: 'YAYASAN PENDIDIKAN ISLAM TERPADU NUSANTARA',
-      schoolName: 'TKIT NUSANTARA',
+      foundationName: 'YAYASAN PENDIDIKAN ISLAM TERPADU AL-KHOERIYAH',
+      schoolName: 'TKIT AL-KHOERIYAH',
       address: 'Jl. Melati Indah No. 18, Perumahan Griya Asri',
       rtRw: '003 / 007',
       village: 'Sukamaju',
@@ -1983,7 +1983,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `backup-eraport-tkit-nusantara-${new Date().toISOString().slice(0, 10)}.json`;
+        a.download = `backup-eraport-tkit-alkhoeriyah-${new Date().toISOString().slice(0, 10)}.json`;
         a.click();
         URL.revokeObjectURL(url);
         addAuditLog('Mengunduh backup data lengkap (JSON)');
@@ -2677,7 +2677,7 @@
             ['Ustadzah Khadijah, S.Pd.', '199005142019022003', 'Guru Kelas A', 'khadijah@tkitalkhoeriyah.sch.id', '0812-1111-2222'],
             ['Ustadz Salman Al-Farisi, S.Pd.I', '198811022017011005', 'Guru Kelas B', 'salman@tkitalkhoeriyah.sch.id', '0813-3333-4444'],
           ];
-          const ext = downloadSpreadsheetTemplate('Template_Data_Guru_TKIT_Nusantara', headers, sampleRows);
+          const ext = downloadSpreadsheetTemplate('Template_Data_Guru_TKIT_Al-Khoeriyah', headers, sampleRows);
           showToast(`Template Data Guru (.${ext}) berhasil diunduh.`);
         };
 
@@ -3048,7 +3048,7 @@
               'Normal',
             ],
           ];
-          const ext = downloadSpreadsheetTemplate('Template_Data_Murid_TKIT_Nusantara', headers, sampleRows);
+          const ext = downloadSpreadsheetTemplate('Template_Data_Murid_TKIT_Al-Khoeriyah', headers, sampleRows);
           showToast(`Template Data Murid (.${ext}) berhasil diunduh.`);
         };
 
@@ -4252,7 +4252,7 @@
               students[0]?.namaAnak || 'Aisyah Humaira Fauzi',
             ],
           ];
-          const ext = downloadSpreadsheetTemplate('Template_Akun_Guru_OrangTua_TKIT_Nusantara', headers, sampleRows);
+          const ext = downloadSpreadsheetTemplate('Template_Akun_Guru_OrangTua_TKIT_Al-Khoeriyah', headers, sampleRows);
           showToast(`Template Akun Guru & Orang Tua (.${ext}) berhasil diunduh.`);
         };
 

@@ -587,7 +587,7 @@
       province: 'Jawa Barat',
       postalCode: '16913',
       operationalPermitNo: '421.1/1048-Disdik/2023',
-      email: 'info@tkitnusantara.sch.id',
+      email: 'info@tkitalkhoeriyah.sch.id',
       phone: '(021) 8790-4512',
       principalName: 'Hj. Siti Aminah, S.Pd.I., M.Pd.',
       logoUrl: DEFAULT_LOGO_SVG,
@@ -607,8 +607,8 @@
     ];
 
     const INITIAL_TEACHERS = [
-      { id: 't-1', nip: '198904122015012001', name: 'Ustadzah Rahmawati, S.Pd.', email: 'rahmawati@tkitnusantara.sch.id', phone: '0812-8890-1122', position: 'Guru Kelas A' },
-      { id: 't-2', nip: '199208252018032004', name: 'Ustadzah Nurul Hidayah, S.Pd.AUD', email: 'nurul@tkitnusantara.sch.id', phone: '0813-7741-5509', position: 'Guru Kelas B' },
+      { id: 't-1', nip: '198904122015012001', name: 'Ustadzah Rahmawati, S.Pd.', email: 'rahmawati@tkitalkhoeriyah.sch.id', phone: '0812-8890-1122', position: 'Guru Kelas A' },
+      { id: 't-2', nip: '199208252018032004', name: 'Ustadzah Nurul Hidayah, S.Pd.AUD', email: 'nurul@tkitalkhoeriyah.sch.id', phone: '0813-7741-5509', position: 'Guru Kelas B' },
     ];
 
     const INITIAL_CLASSES = [
@@ -617,9 +617,9 @@
     ];
 
     const INITIAL_USERS = [
-      { id: 'u-admin', name: 'Administrator TKIT', email: 'admin@tkitnusantara.sch.id', password: '123', role: 'ADMIN', active: true },
-      { id: 'u-guru1', name: 'Ustadzah Rahmawati, S.Pd.', email: 'guru.a@tkitnusantara.sch.id', password: '123', role: 'GURU', teacherId: 't-1', active: true },
-      { id: 'u-guru2', name: 'Ustadzah Nurul Hidayah, S.Pd.AUD', email: 'guru.b@tkitnusantara.sch.id', password: '123', role: 'GURU', teacherId: 't-2', active: true },
+      { id: 'u-admin', name: 'Administrator TKIT', email: 'admin@tkitalkhoeriyah.sch.id', password: '123', role: 'ADMIN', active: true },
+      { id: 'u-guru1', name: 'Ustadzah Rahmawati, S.Pd.', email: 'guru.a@tkitalkhoeriyah.sch.id', password: '123', role: 'GURU', teacherId: 't-1', active: true },
+      { id: 'u-guru2', name: 'Ustadzah Nurul Hidayah, S.Pd.AUD', email: 'guru.b@tkitalkhoeriyah.sch.id', password: '123', role: 'GURU', teacherId: 't-2', active: true },
       { id: 'u-ortu1', name: 'Bpk. Ahmad Fauzi (Wali Aisyah)', email: 'ortu.aisyah@gmail.com', password: '123', role: 'ORANG_TUA', studentId: 's-1', active: true },
       { id: 'u-ortu2', name: 'Ibu Dewi Lestari (Wali Rafif)', email: 'ortu.rafif@gmail.com', password: '123', role: 'ORANG_TUA', studentId: 's-2', active: true },
     ];
@@ -2085,7 +2085,7 @@
                       required
                       value={loginEmail}
                       onChange={(e) => setLoginEmail(e.target.value)}
-                      placeholder="nama@tkitnusantara.sch.id"
+                      placeholder="nama@tkitalkhoeriyah.sch.id"
                       className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none text-sm"
                     />
                   </div>
@@ -2674,8 +2674,8 @@
         const handleDownloadTeacherTemplate = () => {
           const headers = ['Nama Lengkap & Gelar', 'NIP / NUPTK', 'Jabatan', 'Email', 'No. HP'];
           const sampleRows = [
-            ['Ustadzah Khadijah, S.Pd.', '199005142019022003', 'Guru Kelas A', 'khadijah@tkitnusantara.sch.id', '0812-1111-2222'],
-            ['Ustadz Salman Al-Farisi, S.Pd.I', '198811022017011005', 'Guru Kelas B', 'salman@tkitnusantara.sch.id', '0813-3333-4444'],
+            ['Ustadzah Khadijah, S.Pd.', '199005142019022003', 'Guru Kelas A', 'khadijah@tkitalkhoeriyah.sch.id', '0812-1111-2222'],
+            ['Ustadz Salman Al-Farisi, S.Pd.I', '198811022017011005', 'Guru Kelas B', 'salman@tkitalkhoeriyah.sch.id', '0813-3333-4444'],
           ];
           const ext = downloadSpreadsheetTemplate('Template_Data_Guru_TKIT_Nusantara', headers, sampleRows);
           showToast(`Template Data Guru (.${ext}) berhasil diunduh.`);
@@ -4240,7 +4240,7 @@
             [
               'GURU',
               teachers[0]?.name || 'Ustadzah Rahmawati, S.Pd.',
-              'guru.baru@tkitnusantara.sch.id',
+              'guru.baru@tkitalkhoeriyah.sch.id',
               '',
               teachers[0]?.name || 'Ustadzah Rahmawati, S.Pd.',
             ],

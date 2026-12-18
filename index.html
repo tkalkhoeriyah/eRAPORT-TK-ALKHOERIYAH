@@ -3380,6 +3380,139 @@
           D: 'Kegiatan projek, kerja sama, gotong royong, kreativitas, kemandirian, kepedulian lingkungan, partisipasi anak, hasil projek.',
         };
 
+        const handleDownloadAssessmentTemplate = () => {
+          const headers = [
+            'NISN / NIS',
+            'Nama Anak',
+            'Kelas',
+            'Aspek A',
+            'Aspek B',
+            'Aspek C',
+            'Aspek D',
+            'Informasi Mengenai Perkembangan Anak',
+          ];
+          const sampleRows = visibleStudents.map((st) => {
+            const stRep = getOrInitReport(st.id);
+            const clsName = classes.find((c) => c.id === st.classId)?.name || '';
+            return [
+              st.nisn || '',
+              st.namaAnak || '',
+              clsName,
+              stRep.assessments?.A?.narrative || '',
+              stRep.assessments?.B?.narrative || '',
+              stRep.assessments?.C?.narrative || '',
+              stRep.assessments?.D?.narrative || '',
+              stRep.childDevelopmentNote || '',
+            ];
+          });
+          const ext = downloadSpreadsheetTemplate(
+            `Template_Penilaian_Murid_${(activeAcademicYear?.year || '').replace('/', '-')}_${activeAcademicYear?.semester || ''}`,
+            headers,
+            sampleRows
+          );
+          showToast(`Template Penilaian Murid (.${ext}) berhasil diunduh.`);
+        };
+
+        const handleBulkUploadAssessments = async (file) => {
+          if (!file) return;
+          try {
+            const rows = await parseSpreadsheetFile(file);
+            if (!rows || rows.length === 0) {
+              showToast('File template kosong atau format tidak sesuai.', 'error');
+              return;
+            }
+
+            const updates = {};
+            let updatedCount = 0;
+            let skippedLocked = 0;
+            let notFound = 0;
+
+            rows.forEach((row) => {
+              const nisnInput = getNormalizedCell(row, ['nisnnis', 'nisn', 'nis']);
+              const namaInput = getNormalizedCell(row, ['namaanak', 'namamurid', 'nama', 'namalengkap']);
+              if (!nisnInput && !namaInput) return;
+
+              const matchedStudent =
+                (nisnInput && matchUnique(visibleStudents, nisnInput, [(s) => s.nisn])) ||
+                matchUnique(visibleStudents, namaInput, [(s) => s.namaAnak]);
+
+              if (!matchedStudent) {
+                notFound += 1;
+                return;
+              }
+
+              const existingRep = getOrInitReport(matchedStudent.id);
+              if (existingRep.status === 'finalized') {
+                skippedLocked += 1;
+                return;
+              }
+
+              const aspekA = getNormalizedCell(row, ['aspeka', 'a', 'nilaiagamadanbudipekerti']);
+              const aspekB = getNormalizedCell(row, ['aspekb', 'b', 'jatidiri']);
+              const aspekC = getNormalizedCell(row, ['aspekc', 'c', 'dasardasarliterasimatematikasainsrekayasateknologidanseni']);
+              const aspekD = getNormalizedCell(row, ['aspekd', 'd', 'projekpenguatanprofilpelajarpancasila']);
+              const devNote = getNormalizedCell(row, [
+                'informasimengenaiperkembangananak',
+                'informasiperkembangananak',
+                'perkembangananak',
+                'catatanperkembangan',
+              ]);
+
+              if (!aspekA && !aspekB && !aspekC && !aspekD && !devNote) return;
+
+              const key = getReportKey(matchedStudent.id);
+              updates[key] = {
+                ...existingRep,
+                assessments: {
+                  ...existingRep.assessments,
+                  A: {
+                    ...(existingRep.assessments?.A || { narrative: '', photos: [] }),
+                    narrative: aspekA !== '' ? aspekA : existingRep.assessments?.A?.narrative || '',
+                  },
+                  B: {
+                    ...(existingRep.assessments?.B || { narrative: '', photos: [] }),
+                    narrative: aspekB !== '' ? aspekB : existingRep.assessments?.B?.narrative || '',
+                  },
+                  C: {
+                    ...(existingRep.assessments?.C || { narrative: '', photos: [] }),
+                    narrative: aspekC !== '' ? aspekC : existingRep.assessments?.C?.narrative || '',
+                  },
+                  D: {
+                    ...(existingRep.assessments?.D || { narrative: '', photos: [] }),
+                    narrative: aspekD !== '' ? aspekD : existingRep.assessments?.D?.narrative || '',
+                  },
+                },
+                childDevelopmentNote: devNote !== '' ? devNote : existingRep.childDevelopmentNote || '',
+              };
+              updatedCount += 1;
+            });
+
+            const notes = [
+              skippedLocked ? `${skippedLocked} rapor terkunci (final) dilewati` : '',
+              notFound ? `${notFound} baris murid tidak ditemukan/ambigu` : '',
+            ].filter(Boolean);
+
+            if (updatedCount === 0) {
+              showToast(
+                notes.length
+                  ? `Tidak ada penilaian yang diperbarui: ${notes.join('; ')}.`
+                  : 'Tidak ada data penilaian baru yang valid ditemukan pada file.',
+                'error'
+              );
+              return;
+            }
+
+            setReports((prev) => ({ ...prev, ...updates }));
+            addAuditLog(`Mengimpor penilaian massal untuk ${updatedCount} murid`);
+            showToast(
+              `Berhasil memperbarui penilaian ${updatedCount} murid!${notes.length ? ` (${notes.join('; ')})` : ''}`,
+              notes.length ? 'info' : 'success'
+            );
+          } catch (err) {
+            showToast(err.message || 'Gagal mengimpor file penilaian.', 'error');
+          }
+        };
+
         return (
           <div className="space-y-5">
             <div className="bg-white p-5 rounded-2xl border border-emerald-100 shadow-sm flex flex-wrap items-center justify-between gap-4">
@@ -3428,6 +3561,36 @@
                 >
                   <Icon name="Eye" className="w-3.5 h-3.5" /> Preview Rapor
                 </button>
+              </div>
+            </div>
+
+            <div className="bg-emerald-50/70 rounded-2xl border border-emerald-200 p-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h4 className="font-bold text-emerald-950 text-sm">Download Template & Upload Massal Penilaian</h4>
+                <p className="text-xs text-emerald-800 mt-0.5">
+                  Isi narasi Aspek A, B, C, D, dan Informasi Mengenai Perkembangan Anak sekaligus untuk semua murid. Foto dokumentasi tetap aman.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleDownloadAssessmentTemplate}
+                  className="px-3.5 py-2 bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-xl text-xs font-bold flex items-center gap-1.5"
+                >
+                  <Icon name="Download" className="w-3.5 h-3.5" /> Download Template Penilaian
+                </button>
+                <label className="cursor-pointer px-3.5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold flex items-center gap-1.5">
+                  <Icon name="Upload" className="w-3.5 h-3.5" /> Upload Massal Penilaian (.xlsx / .csv)
+                  <input
+                    type="file"
+                    accept=".xlsx,.xls,.csv"
+                    className="hidden"
+                    onChange={(e) => {
+                      handleBulkUploadAssessments(e.target.files?.[0]);
+                      e.target.value = '';
+                    }}
+                  />
+                </label>
               </div>
             </div>
 
